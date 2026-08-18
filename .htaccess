@@ -1,0 +1,15 @@
+# Apache / WAMP Server Configuration File
+
+# Set default index page
+DirectoryIndex index.php index.html
+
+# Prevent directory browsing
+Options -Indexes
+
+# UTF-8 Encoding
+AddDefaultCharset UTF-8
+
+# Enable CORS for API endpoints if needed
+<IfModule mod_headers.c>
+    Header set Access-Control-Allow-Origin "*"
+</IfModule>
