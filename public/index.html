@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Deployment status for MediQueue & Care, a patient queue and medicine reminder application."
+    />
+    <title>MediQueue & Care | Deployment Status</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,600;6..72,700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #163331;
+        --muted: #607471;
+        --paper: #f5f1e8;
+        --panel: rgba(255, 253, 248, 0.82);
+        --line: rgba(22, 51, 49, 0.16);
+        --teal: #0d716b;
+        --coral: #d7614b;
+        --mint: #cce3d6;
+        --shadow: 0 24px 70px rgba(31, 68, 64, 0.13);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        overflow-x: hidden;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 82% 18%, rgba(204, 227, 214, 0.8), transparent 28rem),
+          radial-gradient(circle at 12% 80%, rgba(215, 97, 75, 0.12), transparent 24rem),
+          var(--paper);
+        font-family: "DM Sans", sans-serif;
+      }
+
+      body::before {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");
+        content: "";
+        pointer-events: none;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .shell {
+        width: min(1180px, calc(100% - 40px));
+        margin: 0 auto;
+      }
+
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 28px 0;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .mark {
+        position: relative;
+        width: 38px;
+        height: 38px;
+        border: 1px solid rgba(255, 255, 255, 0.55);
+        border-radius: 12px;
+        background: var(--coral);
+        box-shadow: 0 8px 24px rgba(215, 97, 75, 0.24);
+      }
+
+      .mark::before,
+      .mark::after {
+        position: absolute;
+        inset: 50% auto auto 50%;
+        width: 18px;
+        height: 5px;
+        border-radius: 999px;
+        background: #fffdf8;
+        content: "";
+        transform: translate(-50%, -50%);
+      }
+
+      .mark::after {
+        transform: translate(-50%, -50%) rotate(90deg);
+      }
+
+      .status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 9px 13px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(255, 253, 248, 0.58);
+        color: var(--muted);
+        font-size: 0.82rem;
+        font-weight: 600;
+      }
+
+      .status-pill::before {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--teal);
+        box-shadow: 0 0 0 5px rgba(13, 113, 107, 0.1);
+        content: "";
+      }
+
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.75fr);
+        gap: 30px;
+        align-items: stretch;
+        padding: 62px 0 76px;
+      }
+
+      .hero {
+        position: relative;
+        display: flex;
+        min-height: 610px;
+        flex-direction: column;
+        justify-content: space-between;
+        overflow: hidden;
+        padding: clamp(34px, 6vw, 72px);
+        border: 1px solid rgba(255, 255, 255, 0.58);
+        border-radius: 42px 14px 42px 14px;
+        background: var(--panel);
+        box-shadow: var(--shadow);
+        isolation: isolate;
+      }
+
+      .hero::after {
+        position: absolute;
+        right: -120px;
+        bottom: -160px;
+        z-index: -1;
+        width: 410px;
+        height: 410px;
+        border: 70px solid rgba(13, 113, 107, 0.08);
+        border-radius: 50%;
+        content: "";
+      }
+
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 34px;
+        color: var(--teal);
+        font-size: 0.77rem;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        width: 36px;
+        height: 1px;
+        background: currentColor;
+        content: "";
+      }
+
+      h1 {
+        max-width: 760px;
+        margin: 0;
+        font-family: "Newsreader", serif;
+        font-size: clamp(3.6rem, 8vw, 7.3rem);
+        font-weight: 600;
+        letter-spacing: -0.06em;
+        line-height: 0.88;
+      }
+
+      h1 span {
+        color: var(--coral);
+        font-style: italic;
+      }
+
+      .intro {
+        max-width: 570px;
+        margin: 34px 0 0;
+        color: var(--muted);
+        font-size: clamp(1rem, 2vw, 1.18rem);
+        line-height: 1.72;
+      }
+
+      .hero-foot {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 28px;
+        margin-top: 56px;
+        padding-top: 28px;
+        border-top: 1px solid var(--line);
+      }
+
+      .hero-foot strong {
+        display: block;
+        margin-bottom: 5px;
+        font-size: 0.93rem;
+      }
+
+      .hero-foot span {
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+
+      .queue-art {
+        display: flex;
+        align-items: flex-end;
+        gap: 7px;
+        height: 55px;
+      }
+
+      .queue-art i {
+        display: block;
+        width: 12px;
+        border-radius: 999px;
+        background: var(--mint);
+        animation: settle 0.8s both;
+      }
+
+      .queue-art i:nth-child(1) { height: 22px; animation-delay: 0.05s; }
+      .queue-art i:nth-child(2) { height: 38px; animation-delay: 0.12s; }
+      .queue-art i:nth-child(3) { height: 30px; animation-delay: 0.19s; }
+      .queue-art i:nth-child(4) { height: 52px; background: var(--teal); animation-delay: 0.26s; }
+
+      .side {
+        display: grid;
+        grid-template-rows: auto 1fr;
+        gap: 24px;
+      }
+
+      .notice,
+      .scope {
+        padding: 34px;
+        border: 1px solid var(--line);
+        background: rgba(255, 253, 248, 0.6);
+      }
+
+      .notice {
+        border-radius: 14px 36px 14px 36px;
+        background: var(--ink);
+        color: #f8f4ec;
+        box-shadow: 0 20px 50px rgba(22, 51, 49, 0.18);
+      }
+
+      .card-number {
+        display: inline-grid;
+        width: 38px;
+        height: 38px;
+        place-items: center;
+        margin-bottom: 46px;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 50%;
+        color: var(--mint);
+        font-family: "Newsreader", serif;
+        font-size: 1.15rem;
+      }
+
+      h2 {
+        margin: 0 0 16px;
+        font-family: "Newsreader", serif;
+        font-size: clamp(2rem, 4vw, 3rem);
+        font-weight: 600;
+        letter-spacing: -0.04em;
+        line-height: 1;
+      }
+
+      .notice p,
+      .scope p {
+        margin: 0;
+        color: rgba(248, 244, 236, 0.7);
+        font-size: 0.94rem;
+        line-height: 1.7;
+      }
+
+      .scope {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        border-radius: 36px 14px 36px 14px;
+      }
+
+      .scope p {
+        color: var(--muted);
+      }
+
+      .checklist {
+        display: grid;
+        gap: 14px;
+        margin: 32px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .checklist li {
+        display: grid;
+        grid-template-columns: 24px 1fr;
+        gap: 11px;
+        align-items: start;
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 0.88rem;
+        line-height: 1.5;
+      }
+
+      .checklist svg {
+        width: 18px;
+        margin-top: 1px;
+        color: var(--teal);
+      }
+
+      footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 0 0 34px;
+        color: var(--muted);
+        font-size: 0.78rem;
+      }
+
+      @keyframes settle {
+        from { opacity: 0; transform: scaleY(0.2); transform-origin: bottom; }
+        to { opacity: 1; transform: scaleY(1); transform-origin: bottom; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          scroll-behavior: auto !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+        }
+      }
+
+      @media (max-width: 850px) {
+        main {
+          grid-template-columns: 1fr;
+          padding-top: 34px;
+        }
+
+        .hero {
+          min-height: 540px;
+        }
+
+        .side {
+          grid-template-columns: 1fr 1fr;
+          grid-template-rows: auto;
+        }
+      }
+
+      @media (max-width: 620px) {
+        .shell {
+          width: min(100% - 24px, 1180px);
+        }
+
+        nav {
+          padding: 18px 0;
+        }
+
+        .status-pill {
+          font-size: 0;
+        }
+
+        .status-pill::after {
+          font-size: 0.78rem;
+          content: "Online";
+        }
+
+        main {
+          padding-bottom: 50px;
+        }
+
+        .hero {
+          min-height: 500px;
+          padding: 30px 24px;
+          border-radius: 30px 12px 30px 12px;
+        }
+
+        .side {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-foot,
+        footer {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <nav aria-label="Primary navigation">
+        <div class="brand">
+          <span class="mark" aria-hidden="true"></span>
+          <span>MediQueue &amp; Care</span>
+        </div>
+        <span class="status-pill">Static site online</span>
+      </nav>
+
+      <main>
+        <section class="hero" aria-labelledby="page-title">
+          <div>
+            <div class="eyebrow">Deployment restored</div>
+            <h1 id="page-title">Care moves at a <span>human pace.</span></h1>
+            <p class="intro">
+              The public site is online with a stable Netlify configuration. The original
+              patient queue application remains a PHP and MySQL project and needs a supported
+              backend migration before its interactive portals can run here.
+            </p>
+          </div>
+
+          <div class="hero-foot">
+            <div>
+              <strong>Safe static publishing</strong>
+              <span>Server-side source stays outside the public directory.</span>
+            </div>
+            <div class="queue-art" aria-hidden="true">
+              <i></i><i></i><i></i><i></i>
+            </div>
+          </div>
+        </section>
+
+        <aside class="side" aria-label="Deployment details">
+          <section class="notice">
+            <span class="card-number">01</span>
+            <h2>Why the app is not live yet</h2>
+            <p>
+              Netlify does not execute PHP, and this repository snapshot is missing the
+              configuration, API, and asset files referenced by the existing pages.
+            </p>
+          </section>
+
+          <section class="scope">
+            <div>
+              <span class="card-number" style="border-color: var(--line); color: var(--teal)">02</span>
+              <h2>Path to full functionality</h2>
+              <p>The interactive product needs its server-side features rebuilt for Netlify.</p>
+            </div>
+            <ul class="checklist">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Restore the missing application source and frontend assets.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Move PHP API routes to Netlify Functions.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Migrate MySQL records to Netlify Database.</span>
+              </li>
+            </ul>
+          </section>
+        </aside>
+      </main>
+
+      <footer>
+        <span>Smart patient queue and medication support</span>
+        <span>Deployment status</span>
+      </footer>
+    </div>
+  </body>
+</html>
